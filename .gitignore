@@ -1,0 +1,9 @@
+/build/
+/cmake-build-*/
+__pycache__/
+*.py[cod]
+*.elf
+*.bin
+*.hex
+*.map
+*.dis
