@@ -27,8 +27,10 @@ get Ivy Bridge processors working on a machine originally designed for
 Sandy Bridge.
 
 Firmware development involves a lot of repetition: modify the firmware,
-flash it, boot the board, capture debug output, and start over. Along the
-way, I tried various combinations of hardware to make that cycle easier:
+flash it, boot the board, capture debug output, and start over. I probably
+went through that cycle around 500 times — and no, I'm not kidding.
+
+Along the way, I tried various combinations of hardware to make that cycle easier:
 
 | Device | Role in my original setup |
 |---|---|
