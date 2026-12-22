@@ -1,23 +1,55 @@
 # Pico iMac DevTool
 
-An RP2040-based development and repair companion for experimenting with the
-2011 iMac logic board (Apple 820-2828) and coreboot. One Raspberry Pi Pico
-provides an SPI flash programmer, an RX-only serial console, and remote
-power-button control. A separate power-state input inhibits unintended SPI
-access while a suitably chosen motherboard rail remains active.
+## TL;DR
 
-This project extends the Libreboot-distributed
-[pico-serprog](https://codeberg.org/Riku_V/pico-serprog) firmware.
-It is an independent hobby project, not an official Libreboot, Apple,
-Raspberry Pi or coreboot product.
+One Raspberry Pi Pico (RP2040), one USB connection to your development PC,
+three tools for iMac firmware development:
 
-## Why combine these functions?
+- **SPI flash programmer** — compatible with flashrom and flashprog, with
+  explicit bus release so the programmer can stay connected while booting.
+- **Serial console** — RX-only UART for capturing debug output at 115200
+  baud (8N1).
+- **Remote power control** — emulates the iMac's power button, with a
+  power-state interlock and optional automatic shutdown before flashing.
 
-Repeated firmware development often requires reading or writing SPI NOR,
-disconnecting the programmer electrically, booting the target, and
-capturing early console output. A separate USB UART and a microcontroller
-for the power switch make that workflow cumbersome. Pico iMac DevTool
-consolidates these jobs into one USB connection to the development PC.
+It replaces the CH341A, PL2303 and ESP32 in my original setup. The FT232H
+is still needed for EHCI USB debug when using that debugging method.
+
+[Download UF2](firmware/pico-imac-devtool-rp2040.uf2) ·
+[Wiring](#pico-wiring) · [Installation](#install-the-firmware) ·
+[Usage](#usage) · [Build from source](#build-from-source)
+
+## Background: Ivy Bridge on the 2011 iMac
+
+This project grew out of my firmware-hacking experiments on the 27-inch
+2011 iMac (iMac12,2, Apple logic board 820-2828). My original goal was to
+get Ivy Bridge processors working on a machine originally designed for
+Sandy Bridge.
+
+Firmware development involves a lot of repetition: modify the firmware,
+flash it, boot the board, capture debug output, and start over. Along the
+way, I tried various combinations of hardware to make that cycle easier:
+
+| Device | Role in my original setup |
+|---|---|
+| CH341A | Reading and writing the SPI flash |
+| FT232H | High-speed EHCI USB debug dongle |
+| PL2303 | USB-to-UART adapter to capture debug output |
+| ESP32 | Remotely pressing the iMac's power button |
+
+This worked, but it meant several USB devices, cables, and scripts on
+the workbench. I wanted to simplify the setup and reduce the risk of
+accidentally programming the SPI flash while the iMac was still running.
+
+The result is Pico iMac DevTool: a single inexpensive Raspberry Pi Pico
+that handles SPI programming, serial reception and power-button control
+over three independent USB serial interfaces. It also monitors the
+motherboard's power state to help prevent unintended SPI access while
+the board is powered on. The FT232H can remain connected for early
+coreboot debugging, with its compatible TTL serial output fed directly
+into the Pico instead of the PL2303.
+
+## Features
 
 - Standard serprog over USB, usable by flashrom or flashprog.
 - SPI1 on GP12–GP15, leaving the original SPI GPIOs unused.
@@ -29,9 +61,10 @@ consolidates these jobs into one USB connection to the development PC.
   optional one-shot six-second power-button hold before flashing.
 - Three independent USB CDC ACM interfaces.
 
-The FT232H/FT2232H used as a High Speed EHCI debug dongle is **not**
-replaced by this project. Its compatible TTL TX output can be connected
-to the Pico's RX monitor instead of a separate USB-to-UART adapter.
+This project extends the Libreboot-distributed
+[pico-serprog](https://codeberg.org/Riku_V/pico-serprog) firmware.
+It is an independent hobby project, not an official Libreboot, Apple,
+Raspberry Pi or coreboot product.
 
 ## Hardware and electrical precautions
 
