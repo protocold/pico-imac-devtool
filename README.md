@@ -17,7 +17,8 @@ is still needed for EHCI USB debug when using that debugging method.
 
 [Download UF2](firmware/pico-imac-devtool-rp2040.uf2) ·
 [Wiring](#pico-wiring) · [Installation](#install-the-firmware) ·
-[Usage](#usage) · [Build from source](#build-from-source)
+[Usage](#usage) · [Build from source](#build-from-source) ·
+[Support my work](#support-my-work)
 
 ## Background: Ivy Bridge on the 2011 iMac
 
@@ -322,6 +323,17 @@ If the sense signal rises during programming, the firmware attempts to
 abort and float SPI between serviced chunks. This is not an instantaneous
 hardware disconnect. An interrupted erase or write may leave a damaged
 firmware image. Maintain a verified recovery backup.
+
+## Support my work
+
+If Pico iMac DevTool saves you time or helps with your own firmware
+experiments, consider buying me a coffee. Your support helps me keep
+experimenting with old hardware and sharing the results.
+
+**[☕ Buy me a coffee via PayPal](https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=hotdealforever%40gmail.com&item_name=Support+Pico+iMac+DevTool&currency_code=USD)**
+
+You can also send support directly to my PayPal email:
+`hotdealforever@gmail.com`. Contributions are entirely optional.
 
 ## Upstream and license
 
