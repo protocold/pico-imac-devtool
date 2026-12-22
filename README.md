@@ -30,7 +30,13 @@ Firmware development involves a lot of repetition: modify the firmware,
 flash it, boot the board, capture debug output, and start over. I probably
 went through that cycle around 500 times — and no, I'm not kidding.
 
-Along the way, I tried various combinations of hardware to make that cycle easier:
+Of course, I didn't do all of that by hand. I developed an AI-assisted
+automation pipeline to drive the firmware development and testing cycle.
+Being able to program the flash, control the board's power and capture
+debug output programmatically was central to making those iterations
+practical.
+
+Along the way, I tried various combinations of hardware to support that pipeline:
 
 | Device | Role in my original setup |
 |---|---|
